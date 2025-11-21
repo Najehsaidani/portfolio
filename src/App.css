@@ -1,0 +1,152 @@
+/* Import all the CSS files */
+@import url('./style/style_home.css');
+@import url('./style/pmp.css');
+@import url('./style/stylep.css');
+@import url('./style/stylesk.css');
+@import url('./style/hh.css');
+@import url('./style/animations.css');
+
+/* Reset default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Ensure the app takes full height */
+html, body, #root, .App {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Enhanced animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(14, 239, 255, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(14, 239, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 239, 255, 0);
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Enhanced image animation */
+.image {
+  animation: float 6s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(14, 239, 255, 0.8);
+}
+
+/* Enhanced button animations */
+.btn {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: all 0.6s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(14, 239, 255, 0.3);
+}
+
+/* Enhanced section animations */
+section {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--hover-color);
+  font-size: 0.9rem;
+  animation: bounce 2s infinite;
+  z-index: 10;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-20px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+.scroll-indicator i {
+  font-size: 2rem;
+  margin-top: 5px;
+  animation: pulse 2s infinite;
+}
+
+/* Responsive enhancements */
+@media screen and (max-width: 768px) {
+  .image {
+    animation: none;
+  }
+  
+  .image:hover {
+    transform: none;
+    box-shadow: 0 0 30px 10px rgba(14, 239, 255, 0.5);
+  }
+}
